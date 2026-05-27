@@ -9,4 +9,13 @@ urlpatterns = [
     path("delete_data/<int:id>/", views.delete_data, name="delete_data"),
 #update
     path('update_data/<int:id>/', views.update_data, name="update_data"),
+    # path('customer',customer_register),
+    # path('seller',seller_register),
+    path('customer_add', views.customer_add, name="customer_add"),
+    path('seller_add', views.seller_add, name="seller_add"),
+    path("login_view",views.login_view,name="login_view"),
+    path('admin_view',views.admin_view,name="admin_view"),
+    path('customer_view',views.customer_view,name="customer_view"),
+    path('seller_view',views.seller_view,name="seller_view"),
+
 ]
