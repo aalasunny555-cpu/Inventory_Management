@@ -18,23 +18,24 @@ def helloworld(request):
     return render(request, "hello.html")
 
 def product_add(request):
-    print("hi")
     user = request.user
-    seller_data = Seller.objects.filter(id=user.id)
-    print(seller_data)
-    print(user)
+    seller_data = Seller.objects.get(user=user.id)
     form = ProductForm()
     if request.method == "POST":
         form_data= ProductForm(request.POST)
         if form_data.is_valid():
-            form_data.save()
+            obj=form_data.save(commit=False)
+            obj.user=seller_data
+            obj.save()
     return render(request, "product_add.html", {"product_form":form})
 
 
 def product_view(request):
     data=Product.objects.all()
-    print(data)
-    return render(request, 'product_view.html',{"data":data})
+    user1 = request.user
+    seller_data = Seller.objects.get(user=user1)
+    user_products = Product.objects.filter(user=seller_data)
+    return render(request, 'product_view.html',{"data":user_products})
 
 def delete_data(request,id):
     obj=Product.objects.get(id=id)
@@ -43,9 +44,9 @@ def delete_data(request,id):
 
 def update_data(request,id):
     obj=Product.objects.get(id=id)
-    form=ProductForm(request.POST , instance=obj)
+    form=ProductForm(instance=obj)
     if  request.method == "POST":
-        form_data = ProductForm(request.POST,instance=obj)
+        form_data = ProductForm(request.POST,request.FILES,instance=obj)
         if form_data.is_valid():
            form_data.save()
            return redirect('product_view')
@@ -112,14 +113,14 @@ def login_view(request):
         if user is not None:
             login(request,user)
             if user.is_staff:
-                print('admin')
-                return redirect('')
+
+                return redirect('admin/')
             elif user.is_seller:
-                print("seller")
-                return redirect('seller_add')
+
+                return redirect('product_view')
             elif user.is_customer:
-                print("customer")
-                return redirect('customer_add')
+
+                return redirect('customer_product_view')
         else:
                 messages.info(request,'Invalid credentials')
     return render(request,'login_page.html')
@@ -128,7 +129,14 @@ def admin_view(request):
     return render(request,'admin_base.html')
 
 def seller_view(request):
-    return render(request,'seller_base.html')
+    return render(request,'product_view.html')
 
 def customer_view(request):
     return render(request,'customer_base.html')
+
+def seller_product_view(request):
+    return render(request,'seller_product_view.html')
+
+def customer_product_view(request):
+    products = Product.objects.all()
+    return render(request, 'customer_product_view.html',{"products":products})

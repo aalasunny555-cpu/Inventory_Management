@@ -19,10 +19,11 @@ class Seller(models.Model):
     user = models.OneToOneField(Login,on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
     email = models.EmailField()
-    phone = models.IntegerField(max_length=10)
+    phone = models.IntegerField()
 
 class Product(models.Model):
     user = models.ForeignKey(Seller,on_delete=models.CASCADE)
     pdt_name = models.CharField(max_length=100)
     price = models.IntegerField()
     stock_quantity = models.IntegerField()
+    image_url = models.URLField(max_length=500, blank=True, null=True)

@@ -109,8 +109,10 @@
       <th scope="col">Name</th>
       <th scope="col">Stock</th>
       <th scope="col">Price</th>
-        <th scope="col">Delete</th>
-        <th scope="col">Update</th>
+       <th scope="col">image</th>
+      <th scope="col">Delete</th>
+      <th scope="col">Update</th>
+
     </tr>
   </thead>
   <tbody>
@@ -120,8 +122,10 @@
       <td>{{product.pdt_name}}</td>
       <td> {{product.stock_quantity}}</td>
         <td> {{product.price}}</td>
-        <td><a href="{% url 'delete_data' product.id %}" class="btn btn-danger">Delete</a></td>
-        <td><a href="{% url 'update_data' product.id %}" class="btn btn-outline-success">Update</a></td>
+        <td><img src="{{ product.image_url }}" width = 100px alt="{{ product.name }}" class="product-main-img" id="mainImage"></td>
+
+        <td><a href="{% url 'delete_data' product.id %}" class="btn btn-danger"> Delete </a></td>
+        <td><a href="{% url 'update_data' product.id %}" class="btn btn-success"> Update </a></td>
     </tr>
   {% endfor %}
   </tbody>

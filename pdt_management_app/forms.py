@@ -8,6 +8,7 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ('__all__')
+        exclude = ('user',)
 
 class LoginForm(UserCreationForm):
     username = forms.CharField()

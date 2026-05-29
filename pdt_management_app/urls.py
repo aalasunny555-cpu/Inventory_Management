@@ -13,9 +13,11 @@ urlpatterns = [
     # path('seller',seller_register),
     path('customer_add', views.customer_add, name="customer_add"),
     path('seller_add', views.seller_add, name="seller_add"),
-    path("login_view",views.login_view,name="login_view"),
+    path("",views.login_view,name="login_view"),
     path('admin_view',views.admin_view,name="admin_view"),
     path('customer_view',views.customer_view,name="customer_view"),
     path('seller_view',views.seller_view,name="seller_view"),
+    path('seller_product_view',views.seller_product_view,name="seller_product_view"),
+    path('customer_product_view',views.customer_product_view,name="customer_product_view"),
 
 ]
