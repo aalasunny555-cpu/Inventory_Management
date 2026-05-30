@@ -1,13 +1,14 @@
 from django.contrib import messages
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
+from django.views.decorators.csrf import csrf_exempt
 
 from pdt_management_app import forms
 from pdt_management_app.forms import ProductForm
 
 from pdt_management_app.forms import CustomerForm, SellerForm ,LoginForm
-from pdt_management_app.models import Product, Seller
+from pdt_management_app.models import Product, Seller, Customer
 
 
 # Create your views here.
@@ -101,7 +102,7 @@ def seller_add(request):
 
 
 
-
+@csrf_exempt
 def login_view(request):
     if request.method == "POST":
         username = request.POST.get("uname")
@@ -114,7 +115,7 @@ def login_view(request):
             login(request,user)
             if user.is_staff:
 
-                return redirect('admin/')
+                return redirect('admin_view')
             elif user.is_seller:
 
                 return redirect('product_view')
@@ -140,3 +141,16 @@ def seller_product_view(request):
 def customer_product_view(request):
     products = Product.objects.all()
     return render(request, 'customer_product_view.html',{"products":products})
+
+def view_customer(request):
+    data = Customer.objects.all()
+    print(data)
+    return render(request, 'view_customer.html',{"data":data})
+
+def view_seller(request):
+    data = Seller.objects.all()
+    return render(request, 'view_seller.html',{"data":data})
+
+def logout_view(request):
+    logout(request)
+    return redirect('login_view')

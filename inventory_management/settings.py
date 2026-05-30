@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-%-dl^)6+%3*_5$kalw5qdo44nw604us^l3n6jk30z2!go1h63v
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -120,3 +120,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 AUTH_USER_MODEL = 'pdt_management_app.Login'
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.ngrok-free.app',
+]
